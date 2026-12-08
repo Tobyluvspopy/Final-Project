@@ -21,32 +21,24 @@ def main():
         print ("You decide to...\n")
         option1 = input("You decide to... (A, B, or C):")
         if option1 == "A":
-         story_end1 = """The day goes by as normal, and you spend your birthday shopping for new clothing and figurines! You go back home to a pleasant surprise party, but everyone seems to be a bit off, you ask, “What’s wrong?” Your friends exclaim that, “Stella isn’t here and hasn't been here for a good while, and she is not a no show, especially for you.” You begin to panic and your mind goes to the worst-case scenario. You all decide to contact the police, and then they file a missing person's case. After that it went cold, sometimes, you wonder if that phone call that morning meant anything at all\n"""
-         format_2 = textwrap.fill(story_end1.strip(), width=160)
-         print(format_2)
-         print("\n BAD ENDING: You missed the call\n")
+          story_end1 = """The day goes by as normal, and you spend your birthday shopping for new clothing and figurines!"""
+          format_2 = textwrap.fill(story_end1.strip(), width=160)
+          print(format_2)
+          print("\n BAD ENDING: You missed the call\n")
 
-        retry = input("\n Do you want to restart? (y/n):")
-        if retry == "y":
+          retry = input("\n Do you want to restart? (y/n): ").lower().strip()
+          if retry == "y":
             continue
-        else: 
-         print("GAME OVER")
-        break
+          else:
+            print("GAME OVER")
+            break
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+        elif option1 == "B":
+          story_lineA = '''"What is it? Whatever it is it better be urgent" You bark at your phone. The other line speaks up: "Are you alone" Startled with this question, you then blurt out "\n'''
+          format_3 = textwrap.fill(story_lineA.strip(), width=160)
+          print(format_3)
+          option2 = input("You decide to...")
+          
 
 main()
