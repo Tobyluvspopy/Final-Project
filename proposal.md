@@ -4,7 +4,7 @@ Black Rose
 <https://github.com/Tobyluvspopy/Final-Project.git>
 
 ## Description
-I want to make a story/investigation type of text game, that follows no linear path but is intriguin to the player. I also want to make a lot of different paths for the viewer to be led down.I want to do this type of game because I think they are one of teh keystone of connecting storrytelling in the gaming world
+I want to make a story/investigation type of text game, that follows no linear path but is intriguin to the player. I also want to make a lot of different paths for the viewer to be led down.I want to do this type of game because I think they are one of the keystones of connecting storytelling in the gaming world.
 
 ## Features
 - Deep story-telling
@@ -32,9 +32,9 @@ Minimal Viable Outcome:
   1. Start planning out the key roles and the story-aspect of the game
   2. Map out the outcomes and routes each story can go towards and the player type arcs
 - Week 2
-  1. Finish flessing out the details of the story, making sure they all consice and keep a somewhat regulated story
+  1. Finish fleshing out the details of the story, making sure they all consice and keep a somewhat regulated story
   2. Begin coding in the story and all its components (make sure to test thorought)
 
-- Week N (Final)
+- Week 3 (Final)
   1.Finish coding and test for bugs and any issues that may come with it, as well as adding visuals towards the end or even scattered thorought.
   2. Polish and outline the work and continue to check if there are any issues in the work.
