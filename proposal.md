@@ -1,40 +1,36 @@
 # Title
-Black Rose
+Ducky's Closet
 ## Repository
 <https://github.com/Tobyluvspopy/Final-Project.git>
 
 ## Description
-I want to make a story/investigation type of text game, that follows no linear path but is intriguin to the player. I also want to make a lot of different paths for the viewer to be led down.I want to do this type of game because I think they are one of the keystones of connecting storytelling in the gaming world.
+I want to make a dress up game that is a cute way to show off my art, as well as visually make it appealing!
 
 ## Features
-- Deep story-telling
-	- I want to utilize and be expressive in the writing because it is the key focal-point to the game
-- Lots of different paths and options to choose from
+- Functioning buttons
+	- I want the game to be interractive, as well as cute! The complexity of the game will most likely come from the different buttons and visuals I have to program to run as smoothly as possible!
 	- I want the player to replay the game multiple times to see if they can get a different play style and maybe keep track of it.
-- Statistics, of how your different choices describe what type fo player you are 
-	-I hope to use a point system that is underlying in the game mechanics for then those numbers to be categorized in ar ange and spit out the type of player the player is.
+- I want there to be replayability and a proper clicking function to keep the game running smoothly.
 
 ## Challenges
-- I need to research how to keep my story-telling consice and clear, as to not mess up the code for being so long.
-- I want to learn to give out a statistics screen to display what may or maynot the player have as their playstyle.
-- I would like to learn on how to maybe keep track if a player has played before.
+- I need to research the link of the decorative assets
+- I need to learn how to make the options clickable and make sure the buttons work properly!
+- I need to make sure all sources are stored properly and are in their right place
 
 ## Outcomes
 Ideal Outcome:
-- I hope to have an intriguing storytelling piece that shows off my creative writing as well as hoping for replayability, as well as cute ending visuals.
+- I hope to have a cute dress-up game that has a lot of innerworkings, to keep the game running smoothly and effortlessly
 
 Minimal Viable Outcome:
-- Get a consice story-telling aspect and so each option has an output and does not end in my code breaking or not working.
+- Get a working and functioning game that does not crash
 
 ## Milestones
 
 - Week 1
-  1. Start planning out the key roles and the story-aspect of the game
-  2. Map out the outcomes and routes each story can go towards and the player type arcs
+  1. Start planning out the theme for the game and the assets
+  2. Start making assets and making sure they are all finished
 - Week 2
-  1. Finish fleshing out the details of the story, making sure they all consice and keep a somewhat regulated story
-  2. Begin coding in the story and all its components (make sure to test thorought)
-
+  1. Polish the assets and start research on making clcikable and consice game-mechanics
 - Week 3 (Final)
   1.Finish coding and test for bugs and any issues that may come with it, as well as adding visuals towards the end or even scattered thorought.
-  2. Polish and outline the work and continue to check if there are any issues in the work.
+  2. Polish and test run the game adequetely, to avoid any missing points
