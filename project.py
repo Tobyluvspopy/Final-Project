@@ -32,6 +32,7 @@ class Button():
         return action
 
 
+
 def main():
     pygame.init()
     pygame.display.set_caption("Ducky's Closet")
@@ -53,6 +54,16 @@ def main():
     retry_img = Button(250, 35, "retry_button.png", 0.5)
 
 
+    pants1_full = pygame.image.load(os.path.join("assets", "blue_jeans.png")).convert_alpha()
+    pants2_full = pygame.image.load(os.path.join("assets", "pink_pants.png")).convert_alpha()
+    pants3_full = pygame.image.load(os.path.join("assets", "purple_skirt.png")).convert_alpha()
+    pants4_full = pygame.image.load(os.path.join("assets", "black_pants.png")).convert_alpha()
+
+
+    tops1_full = pygame.image.load(os.path.join("assets", "green_shirt.png")).convert_alpha()
+    tops2_full = pygame.image.load(os.path.join("assets", "blue_top.png")).convert_alpha()
+    tops3_full = pygame.image.load(os.path.join("assets", "jacket_top.png")).convert_alpha()
+    tops4_full = pygame.image.load(os.path.join("assets", "pink_blouse.png")).convert_alpha()
     game_section = "Intro"
 
     running = True
@@ -70,9 +81,12 @@ def main():
             screen.blit(intro_img)
         elif game_section == "game_start":
             screen.blit(background)
-        if done_img.draw(screen):
-            next_img.draw(screen)
-            retry_img.draw(screen)
+            if done_img.draw(screen):
+                running = False
+            if next_img.draw(screen):
+                print ("next")
+            if retry_img.draw(screen):
+                print("retry")
 
 
         pygame.display.flip()
