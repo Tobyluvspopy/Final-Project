@@ -5,40 +5,33 @@ import os
 class Button():
     def __init__(self, x, y, image, scale):
         load_image = pygame.image.load(os.path.join("assets", image)).convert_alpha()
+
         width = load_image.get_width()
         height = load_image.get_height()
         self.image = pygame.transform.scale(load_image, (int(width * scale), int(height * scale)))
-        self.rect = self.image.get_rect()
-        self.rect.topleft = (x,y)
-        self.clicked = False
-    def draw(self, screen):
-        action = False
 
-        #get mouse pos.
+        vis_area = self.image.get_bounding_rect()
+        self.rect = vis_area
+        self.rect.topleft = (x + vis_area.x, y + vis_area.y)
+        self.image_pos = (x, y)
+        self.clicked = False
+    def draw(self, screen, clicked):
+        action = False
         pos = pygame.mouse.get_pos()
 
-        #check mouseover and clicked conditions
-
-        if self.rect.collidepoint(pos):
-            if pygame.mouse.get_pressed()[0] == 1 and self.clicked == False:
-                self.clicked = True
-                action = True
-        
-        if pygame.mouse.get_pressed()[0] == 0:
-            self.clicked = False
-
-        screen.blit(self.image,(self.rect.x, self.rect.y))
+        if self.rect.collidepoint(pos) and clicked:
+            action = True
+        screen.blit(self.image, self.image_pos)
 
         return action
 
-def closet(screen, current_clothing, outfit_button, outfit_full):
-    if outfit_button.draw(screen):
+def closet(screen, current_clothing, outfit_button, outfit_full, clicked):
+    if outfit_button.draw(screen, clicked):
         if current_clothing == outfit_full:
             current_clothing = None
         else:
             current_clothing = outfit_full
-
-        return current_clothing
+    return current_clothing
 
 
 def loading_outfit(filename, width, height):
@@ -47,6 +40,7 @@ def loading_outfit(filename, width, height):
 
 def main():
     pygame.init()
+    pygame.mixer.music.load(os.path.join("assets", 
     pygame.display.set_caption("Ducky's Closet")
     clock = pygame.time.Clock()
 
@@ -125,6 +119,7 @@ def main():
 
     running = True
     while running:
+        clicked = False
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
@@ -133,6 +128,8 @@ def main():
 
                 if game_section == "Intro" and event.key == pygame.K_SPACE:
                     game_section = "game_start"
+            if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                clicked = True
 
             
 
@@ -141,9 +138,9 @@ def main():
         elif game_section == "game_start":
             screen.blit(background, (0, 0))
             active_category = categories[current_categories]
-            if done_img.draw(screen):
+            if done_img.draw(screen, clicked):
                 running = False
-            if retry_img.draw(screen):
+            if retry_img.draw(screen, clicked):
                  current_pants = None
                  current_top = None
                  current_shoes = None
@@ -159,30 +156,30 @@ def main():
                  screen.blit(current_hat, (0, 0))
 
             if active_category == "pants":
-                current_pants = closet(screen, current_pants, pants1_button, pants1_full)
-                current_pants = closet(screen, current_pants, pants2_button, pants2_full)
-                current_pants = closet(screen, current_pants, pants3_button, pants3_full)
-                current_pants = closet(screen, current_pants, pants4_button, pants4_full)
+                current_pants = closet(screen, current_pants, pants1_button, pants1_full, clicked)
+                current_pants = closet(screen, current_pants, pants2_button, pants2_full, clicked)
+                current_pants = closet(screen, current_pants, pants3_button, pants3_full, clicked)
+                current_pants = closet(screen, current_pants, pants4_button, pants4_full, clicked)
 
             elif active_category == "tops":
-                current_top = closet(screen, current_top, tops1_button, tops1_full)
-                current_top = closet(screen, current_top, tops2_button, tops2_full)
-                current_top = closet(screen, current_top, tops3_button, tops3_full)
-                current_top = closet(screen, current_top, tops4_button, tops4_full)
+                current_top = closet(screen, current_top, tops1_button, tops1_full, clicked)
+                current_top = closet(screen, current_top, tops2_button, tops2_full, clicked)
+                current_top = closet(screen, current_top, tops3_button, tops3_full, clicked)
+                current_top = closet(screen, current_top, tops4_button, tops4_full, clicked)
 
             elif active_category == "shoes":
-                current_shoes = closet(screen, current_shoes, shoes1_button, shoes1_full)
-                current_shoes = closet(screen, current_shoes, shoes2_button, shoes2_full)
-                current_shoes = closet(screen, current_shoes, shoes3_button, shoes3_full)
-                current_shoes = closet(screen, current_shoes, shoes4_button, shoes4_full)
+                current_shoes = closet(screen, current_shoes, shoes1_button, shoes1_full, clicked)
+                current_shoes = closet(screen, current_shoes, shoes2_button, shoes2_full, clicked)
+                current_shoes = closet(screen, current_shoes, shoes3_button, shoes3_full, clicked)
+                current_shoes = closet(screen, current_shoes, shoes4_button, shoes4_full, clicked)
 
             elif active_category == "hats":
-                current_hat = closet(screen, current_hat, hats1_button, hats1_full)
-                current_hat = closet(screen, current_hat, hats2_button, hats2_full)
-                current_hat = closet(screen, current_hat, hats3_button, hats3_full)
-                current_hat = closet(screen, current_hat, hats4_button, hats4_full)
+                current_hat = closet(screen, current_hat, hats1_button, hats1_full, clicked)
+                current_hat = closet(screen, current_hat, hats2_button, hats2_full, clicked)
+                current_hat = closet(screen, current_hat, hats3_button, hats3_full, clicked)
+                current_hat = closet(screen, current_hat, hats4_button, hats4_full, clicked)
 
-            if next_img.draw(screen):
+            if next_img.draw(screen, clicked):
                 current_categories = (current_categories + 1) % len(categories)
 
 
