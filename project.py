@@ -32,8 +32,17 @@ class Button():
         return action
 
 def closet(screen, current_clothing, outfit_button, outfit_full):
-    if current_clothing is not None:
-        screen.blit(current_clothing, (60, 420))
+    if outfit_button.draw(screen):
+        if current_clothing == outfit_full:
+            current_clothing = None
+        else:
+            current_clothing = outfit_full
+
+        if current_clothing is not None:
+            screen.blit(current_clothing, (60, 420))
+
+        return current_clothing
+
 
 def main():
     pygame.init()
@@ -55,6 +64,26 @@ def main():
     next_img = Button(520, 40, "next_button.png", 0.5)
     retry_img = Button(250, 35, "retry_button.png", 0.5)
 
+    pants1_button = pygame.image.load(os.path.join("assets", "bpants.png")).convert_alpha()
+    pants2_button = pygame.image.load(os.path.join("assets", "ppants.png")).convert_alpha()
+    pants3_button = pygame.image.load(os.path.join("assets", "pskirt.png")).convert_alpha()
+    pants4_button = pygame.image.load(os.path.join("assets", "blpants_button.png")).convert_alpha()
+
+
+    tops1_button = pygame.image.load(os.path.join("assets", "gtop_button.png")).convert_alpha()
+    tops2_button = pygame.image.load(os.path.join("assets", "btop_button.png")).convert_alpha()
+    tops3_button = pygame.image.load(os.path.join("assets", "swtop_button.png")).convert_alpha()
+    tops4_button = pygame.image.load(os.path.join("assets", "pshirt_button.png")).convert_alpha()
+
+    shoes1_button = pygame.image.load(os.path.join("assets", "bshoes_buttons.png")).convert_alpha()
+    shoes2_button = pygame.image.load(os.path.join("assets", "pshoes_button.png")).convert_alpha()
+    shoes3_button = pygame.image.load(os.path.join("assets", "blshoes_button.png")).convert_alpha()
+    shoes4_button = pygame.image.load(os.path.join("assets", "rshoes_button.png")).convert_alpha()
+
+    hats1_button = pygame.image.load(os.path.join("assets", "bhat_button.png")).convert_alpha()
+    hats2_button = pygame.image.load(os.path.join("assets", "pbow_button.png")).convert_alpha()
+    hats3_button = pygame.image.load(os.path.join("assets", "crown_button.png")).convert_alpha()
+    hats4_button = pygame.image.load(os.path.join("assets", "ghat_button.png")).convert_alpha()
 
     pants1_full = pygame.image.load(os.path.join("assets", "blue_jeans.png")).convert_alpha()
     pants2_full = pygame.image.load(os.path.join("assets", "pink_pants.png")).convert_alpha()
@@ -78,6 +107,21 @@ def main():
     hats3_full = pygame.image.load(os.path.join("assets", "crown.png")).convert_alpha()
     hats4_full = pygame.image.load(os.path.join("assets", "green_earmuffs.png")).convert_alpha()
 
+
+
+    current_pants = None
+    current_top = None
+    current_shoes = None
+    current_hat = None
+
+    categories = ["pants", "tops", "shoes", "hats"]
+
+
+
+
+
+
+
     game_section = "Intro"
 
     running = True
@@ -90,6 +134,11 @@ def main():
 
                 if game_section == "Intro" and event.key == pygame.K_SPACE:
                     game_section = "game_start"
+
+                    for item in [current_pants, current_top, current_shoes, current_hat,]:
+                        if item is not None:
+                            screen.blit(item, (60,420))
+                    
 
         if game_section == "Intro":
             screen.blit(intro_img)
