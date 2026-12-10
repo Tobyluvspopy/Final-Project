@@ -40,7 +40,9 @@ def loading_outfit(filename, width, height):
 
 def main():
     pygame.init()
-    pygame.mixer.music.load(os.path.join("assets", 
+    pygame.mixer.music.load(os.path.join("assets", "bg_music.mp3"))
+    pygame.mixer.music.set_volume(0.3)
+    pygame.mixer.music.play()
     pygame.display.set_caption("Ducky's Closet")
     clock = pygame.time.Clock()
 
