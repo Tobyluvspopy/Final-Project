@@ -41,6 +41,10 @@ def closet(screen, current_clothing, outfit_button, outfit_full):
         return current_clothing
 
 
+def loading_outfit(filename, width, height):
+    img = pygame.image.load(os.path.join("assets", filename)).convert_alpha()
+    return pygame.transform.scale(img, (width, height))
+
 def main():
     pygame.init()
     pygame.display.set_caption("Ducky's Closet")
@@ -69,7 +73,7 @@ def main():
     tops1_button = Button(190, 130, "gtop_button.png", 0.35)
     tops2_button = Button(280, 130, "btop_button.png", 0.35)
     tops3_button = Button(190, 210, "swtop_button.png", 0.35)
-    tops4_button = Button(750, 210, "ptop_button.png", 0.35)
+    tops4_button = Button(280, 210, "ptop_button.png", 0.35)
 
     shoes1_button = Button(190, 130, "bshoes_button.png", 0.35)
     shoes2_button = Button(280, 130, "pshoes_button.png", 0.35)
@@ -81,27 +85,30 @@ def main():
     hats3_button = Button(190, 210, "crown_button.png",0.35)
     hats4_button = Button(280, 210, "ghat_button.png", 0.35)
   
-    pants1_full = pygame.image.load(os.path.join("assets", "blue_jeans.png")).convert_alpha()
-    pants2_full = pygame.image.load(os.path.join("assets", "pink_pants.png")).convert_alpha()
-    pants3_full = pygame.image.load(os.path.join("assets", "purple_skirt.png")).convert_alpha()
-    pants4_full = pygame.image.load(os.path.join("assets", "black_pants.png")).convert_alpha()
+    pants1_full = loading_outfit("blue_jeans.png", screen_width, screen_height)
+    pants2_full = loading_outfit("pink_pants.png", screen_width, screen_height)
+    pants3_full = loading_outfit("purple_skirt.png", screen_width, screen_height)
+    pants4_full = loading_outfit("black_pants.png", screen_width, screen_height)
 
 
-    tops1_full = pygame.image.load(os.path.join("assets", "green_shirt.png")).convert_alpha()
-    tops2_full = pygame.image.load(os.path.join("assets", "blue_top.png")).convert_alpha()
-    tops3_full = pygame.image.load(os.path.join("assets", "jacket_top.png")).convert_alpha()
-    tops4_full = pygame.image.load(os.path.join("assets", "pink_blouse.png")).convert_alpha()
+    tops1_full = loading_outfit("green_shirt.png", screen_width, screen_height)
+    tops2_full = loading_outfit("blue_top.png", screen_width, screen_height)
+    tops3_full =loading_outfit("jacket_top.png", screen_width, screen_height)
+    tops4_full = loading_outfit("pink_blouse.png", screen_width, screen_height)
+   
 
-    shoes1_full = pygame.image.load(os.path.join("assets", "brown_boots.png")).convert_alpha()
-    shoes2_full = pygame.image.load(os.path.join("assets", "pink_shoes.png")).convert_alpha()
-    shoes3_full = pygame.image.load(os.path.join("assets", "black_shoes.png")).convert_alpha()
-    shoes4_full = pygame.image.load(os.path.join("assets", "red_boots.png")).convert_alpha()
+    shoes1_full = loading_outfit("brown_boots.png", screen_width, screen_height)
+    shoes2_full = loading_outfit("pink_shoes.png", screen_width, screen_height)
+    shoes3_full = loading_outfit("black_shoes.png", screen_width, screen_height)
+    shoes4_full = loading_outfit("red_boots.png", screen_width, screen_height)
 
 
-    hats1_full = pygame.image.load(os.path.join("assets", "blue_fluffyhat.png")).convert_alpha()
-    hats2_full = pygame.image.load(os.path.join("assets", "pink_bow.png")).convert_alpha()
-    hats3_full = pygame.image.load(os.path.join("assets", "crown.png")).convert_alpha()
-    hats4_full = pygame.image.load(os.path.join("assets", "green_earmuffs.png")).convert_alpha()
+    hats1_full = loading_outfit("blue_fluffyhat.png", screen_width, screen_height)
+    hats2_full = loading_outfit("pink_bow.png", screen_width, screen_height)
+    hats3_full = loading_outfit("crown.png", screen_width, screen_height)
+    hats4_full = loading_outfit("green_earmuffs.png", screen_width, screen_height)
+
+
 
 
 
@@ -127,29 +134,29 @@ def main():
                 if game_section == "Intro" and event.key == pygame.K_SPACE:
                     game_section = "game_start"
 
-                    for item in [current_pants, current_top, current_shoes, current_hat,]:
-                        if item is not None:
-                            screen.blit(item, (60,420))
-
-                    
+            
 
         if game_section == "Intro":
-            screen.blit(intro_img)
+            screen.blit(intro_img, (0, 0))
         elif game_section == "game_start":
-            screen.blit(background)
+            screen.blit(background, (0, 0))
             active_category = categories[current_categories]
             if done_img.draw(screen):
                 running = False
             if retry_img.draw(screen):
-                current_clothing = None
+                 current_pants = None
+                 current_top = None
+                 current_shoes = None
+                 current_hat = None
+
             if current_pants is not None:
-                screen.blit(current_pants, (00, 000))
+                 screen.blit(current_pants, (0, 0))
             if current_top is not None:
-                screen.blit(current_top, (00, 000))
+                 screen.blit(current_top, (0, 0))
             if current_shoes is not None:
-                screen.blit(current_shoes, (00, 000))
+                 screen.blit(current_shoes, (0, 0))
             if current_hat is not None:
-                screen.blit(current_hat, (00, 000))
+                 screen.blit(current_hat, (0, 0))
 
             if active_category == "pants":
                 current_pants = closet(screen, current_pants, pants1_button, pants1_full)
@@ -182,6 +189,8 @@ def main():
 
 
         pygame.display.flip()
+
+        clock.tick(60)
 
 
 
