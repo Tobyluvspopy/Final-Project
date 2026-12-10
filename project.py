@@ -38,9 +38,6 @@ def closet(screen, current_clothing, outfit_button, outfit_full):
         else:
             current_clothing = outfit_full
 
-        if current_clothing is not None:
-            screen.blit(current_clothing, (60, 420))
-
         return current_clothing
 
 
@@ -69,20 +66,20 @@ def main():
     pants3_button = Button(190, 210, "pskirt_button.png", 0.35)
     pants4_button = Button(280, 210, "blpants_button.png", 0.35)
 
-    tops1_button = Button(190, 130, "gtop_button.png", 0.3)
-    tops2_button = Button(280, 130, "btop_button.png", 0.3)
-    tops3_button = Button(190, 210, "swtop_button.png", 0.3)
-    tops4_button = Button(750, 210, "ptop_button.png", 0.3)
+    tops1_button = Button(190, 130, "gtop_button.png", 0.35)
+    tops2_button = Button(280, 130, "btop_button.png", 0.35)
+    tops3_button = Button(190, 210, "swtop_button.png", 0.35)
+    tops4_button = Button(750, 210, "ptop_button.png", 0.35)
 
-    shoes1_button = Button(190, 130, "bshoes_button.png", 0.3)
-    shoes2_button = Button(280, 130, "pshoes_button.png", 0.3)
-    shoes3_button = Button(190, 210, "blshoes_button.png", 0.3)
-    shoes4_button = Button(280, 210, "rshoes_button.png", 0.3)
+    shoes1_button = Button(190, 130, "bshoes_button.png", 0.35)
+    shoes2_button = Button(280, 130, "pshoes_button.png", 0.35)
+    shoes3_button = Button(190, 210, "blshoes_button.png", 0.35)
+    shoes4_button = Button(280, 210, "rshoes_button.png", 0.35)
 
-    hats1_button = Button(190, 130, "bhat_button.png",0.3)
-    hats2_button = Button(280, 130, "pbow_button.png",0.3)
-    hats3_button = Button(190, 210, "crown_button.png",0.3)
-    hats4_button = Button(280, 210, "ghat_button.png", 0.3)
+    hats1_button = Button(190, 130, "bhat_button.png",0.35)
+    hats2_button = Button(280, 130, "pbow_button.png",0.35)
+    hats3_button = Button(190, 210, "crown_button.png",0.35)
+    hats4_button = Button(280, 210, "ghat_button.png", 0.35)
   
     pants1_full = pygame.image.load(os.path.join("assets", "blue_jeans.png")).convert_alpha()
     pants2_full = pygame.image.load(os.path.join("assets", "pink_pants.png")).convert_alpha()
@@ -117,11 +114,6 @@ def main():
     current_categories = 0
 
 
-
-
-
-
-
     game_section = "Intro"
 
     running = True
@@ -139,21 +131,25 @@ def main():
                         if item is not None:
                             screen.blit(item, (60,420))
 
-                    active_category = categories[current_categories]
                     
 
         if game_section == "Intro":
             screen.blit(intro_img)
         elif game_section == "game_start":
             screen.blit(background)
+            active_category = categories[current_categories]
             if done_img.draw(screen):
                 running = False
-            if next_img.draw(screen):
-                print ("next")
             if retry_img.draw(screen):
                 current_clothing = None
             if current_pants is not None:
-                screen
+                screen.blit(current_pants, (00, 000))
+            if current_top is not None:
+                screen.blit(current_top, (00, 000))
+            if current_shoes is not None:
+                screen.blit(current_shoes, (00, 000))
+            if current_hat is not None:
+                screen.blit(current_hat, (00, 000))
 
             if active_category == "pants":
                 current_pants = closet(screen, current_pants, pants1_button, pants1_full)
@@ -180,7 +176,7 @@ def main():
                 current_hat = closet(screen, current_hat, hats4_button, hats4_full)
 
             if next_img.draw(screen):
-                current_category = (current_category + 1) % len(categories)
+                current_categories = (current_categories + 1) % len(categories)
 
 
 
